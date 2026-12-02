@@ -70,7 +70,7 @@ Warren Buffett Letters(1956-2025)/
 | [gurufocus.com](https://www.gurufocus.com/news/126451/original-warren-buffett-partnership-agreement-found-here) | 1 | 1956 |
 | [1957-1969 Complete Buffett Partnership Letters (PDF)](https://www.ivey.uwo.ca/media/2975913/buffett-partnership-letters.pdf) | 29 | 1957–1969 |
 | [rbcpa.com](https://www.rbcpa.com/warren-e-buffett/buffett-letters-1959-present/) | 3 | 1966–1968 |
-| [1965-2012 BH Letters to Shareholders (EPUB)](referance/1965-2012_Berkshire_Hathaway_Letters_to_Shareholders.epub) | 8 | 1970–1977 |
+| 1965-2012 BH Letters to Shareholders (EPUB)（源仓库资源，本仓库未收录） | 8 | 1970–1977 |
 | [berkshirehathaway.com](https://www.berkshirehathaway.com/letters/letters.html) | 50 | 1978–2025 |
 
 ## 版权声明
@@ -88,7 +88,7 @@ Warren Buffett Letters(1956-2025)/
 - X (Twitter)：[@jayleecn](https://x.com/jayleecn)
 - 微信公众号：**太白钓雪**，主要记录些价值投资的笔记和思考
 
-![微信公众号二维码|150](curator/qrcode.jpg)
+!微信公众号二维码|150（源仓库资源，本仓库未收录）
 
 ## 非巴菲特信件
 

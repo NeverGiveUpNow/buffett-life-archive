@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沃伦·巴菲特知识图谱 · 生平全档案</title>
+<style>
+  :root{
+    --bg:#080e1c; --panel:#111a2e; --panel2:#16223a; --line:#263456;
+    --txt:#e8eefc; --muted:#8fa2c4; --gold:#ffd166;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow:hidden}
+  #app{display:grid;grid-template-columns:238px minmax(0,1fr) 306px;grid-template-rows:66px minmax(0,1fr);height:100vh}
+  header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 24px;
+    background:linear-gradient(100deg,#111b33 0%,#0d1528 60%,#10192f 100%);
+    border-bottom:1px solid var(--line)}
+  .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#ffd166,#e89b26);color:#201503;font-weight:800;font-size:20px;
+    box-shadow:0 0 22px rgba(255,209,102,.28)}
+  h1{font-size:18px;margin:0;letter-spacing:.5px;font-weight:700}
+  h1 span{color:var(--gold)}
+  .sub{font-size:11px;color:var(--muted);margin-top:3px}
+  .stats{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .stat{text-align:right}
+  .stat b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+  .stat small{font-size:10px;color:var(--muted)}
+  aside{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 15px 24px}
+  aside::-webkit-scrollbar{width:6px}
+  aside::-webkit-scrollbar-thumb{background:#2b3b5f;border-radius:4px}
+  #detail{border-right:none;border-left:1px solid var(--line)}
+  .sect{margin-bottom:18px}
+  .sect h2{font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 9px;font-weight:700;text-transform:uppercase}
+  .search{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);
+    background:#0c1425;color:#fff;font-size:12px;outline:none}
+  .search:focus{border-color:#4f7bd0;box-shadow:0 0 0 2px rgba(79,123,208,.18)}
+  .filters{display:flex;flex-direction:column;gap:2px}
+  .fitem{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:7px;font-size:12px;cursor:pointer;user-select:none}
+  .fitem:hover{background:#1b2945}
+  .fitem input{accent-color:#6ea8fe;cursor:pointer}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+  .fitem .cnt{margin-left:auto;color:#7184a8;font-size:10px;font-variant-numeric:tabular-nums}
+  .btn{display:block;width:100%;padding:8px 10px;margin-top:7px;border-radius:8px;border:1px solid var(--line);
+    background:#16223a;color:var(--txt);font-size:12px;cursor:pointer;text-align:center}
+  .btn:hover{background:#203154;border-color:#3c5488}
+  .hint{font-size:11px;line-height:1.7;color:#7f92b6}
+  .hint b{color:#b9c9e8;font-weight:600}
+  .legend{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#a9bade}
+  .legend div{display:flex;align-items:center;gap:8px}
+  .legend i{width:16px;height:2px;border-radius:2px;background:#6b83b5;flex:none}
+  main{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#12203c 0%,#0a1020 62%,#070c18 100%)}
+  canvas{display:block;width:100%;height:100%;cursor:grab}
+  canvas.dragging{cursor:grabbing}
+  #tooltip{position:absolute;pointer-events:none;display:none;padding:6px 10px;border-radius:7px;
+    background:rgba(12,20,38,.96);border:1px solid #34466f;font-size:11px;color:#fff;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+  #corner{position:absolute;left:14px;bottom:12px;font-size:10px;color:#5f739a;pointer-events:none}
+  .empty{color:#7286aa;font-size:12px;line-height:1.8}
+  .chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;color:#0b1220}
+  .dtitle{font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.4;word-break:break-all}
+  .dmeta{font-size:11px;color:var(--muted);margin-bottom:14px}
+  .ddesc{font-size:12px;line-height:1.85;color:#cbd8f0;background:#0d172b;border:1px solid #22304f;
+    border-radius:9px;padding:11px 12px;margin-bottom:14px}
+  .dfreq{font-size:11px;color:#ffd166;margin-bottom:12px}
+  .reltitle{font-size:11px;color:var(--muted);letter-spacing:1px;margin:16px 0 7px;font-weight:700}
+  .rel{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:6px;font-size:11px;cursor:pointer;color:#cfdcf5}
+  .rel:hover{background:#1d2c4a}
+  .rel .ddot{width:6px;height:6px;border-radius:50%;flex:none}
+  .rel .lab{margin-left:auto;color:#6f83a8;font-size:10px;white-space:nowrap}
+  .source{display:inline-block;margin-top:12px;padding:7px 10px;border-radius:7px;background:#1b2c4d;
+    color:#9ec1ff;text-decoration:none;font-size:11px}
+  .source:hover{background:#25406f}
+  .match{padding:6px 8px;border-radius:6px;font-size:11px;cursor:pointer;color:#cfdcf5}
+  .match:hover{background:#1d2c4a}
+  @media(max-width:1150px){
+    #app{grid-template-columns:0 minmax(0,1fr) 260px}
+    #controls{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">B</div>
+    <div>
+      <h1>沃伦·巴菲特 <span>知识图谱</span></h1>
+      <div class="sub">1930 — 2026 · 基于「生平全档案」仓库的真实文件生成</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sNodes">0</b><small>节点</small></div>
+      <div class="stat"><b id="sLinks">0</b><small>关系</small></div>
+      <div class="stat"><b id="sShow">0</b><small>当前显示</small></div>
+    </div>
+  </header>
+
+  <aside id="controls">
+    <div class="sect">
+      <h2>搜索节点</h2>
+      <input class="search" id="search" placeholder="输入姓名、公司或概念…" autocomplete="off">
+    </div>
+    <div class="sect">
+      <h2>图层筛选</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="sect">
+      <h2>视图</h2>
+      <button class="btn" id="resetBtn">重置布局与视角</button>
+      <button class="btn" id="fitBtn">适配全图</button>
+      <button class="btn" id="pngBtn">导出 PNG 图片</button>
+    </div>
+    <div class="sect">
+      <h2>关系类型</h2>
+      <div class="legend">
+        <div><i style="background:#ffd166"></i>思想传承 · 师承 · 核心理念</div>
+        <div><i style="background:#34d399"></i>主题包含 · 概念关联</div>
+        <div><i style="background:#60a5fa"></i>行业案例 · 全资控股</div>
+        <div><i style="background:#fb923c"></i>生平事件 · 时间顺序</div>
+      </div>
+    </div>
+    <div class="sect">
+      <h2>操作提示</h2>
+      <div class="hint">
+        <b>拖动节点</b>调整位置 · <b>拖动空白</b>平移<br>
+        <b>滚轮</b>缩放 · <b>点击节点</b>查看详情与关系<br>
+        <b>Esc</b>取消选中 · <b>F</b>适配全图
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div id="tooltip"></div>
+    <div id="corner">节点来自仓库 01—07 目录及官方文件 · 关系依据原文内容整理</div>
+  </main>
+
+  <aside id="detail">
+    <div class="sect">
+      <h2>节点详情</h2>
+      <div id="detailBody" class="empty">
+        点击任意节点查看说明、关联关系与仓库原始文件。<br><br>
+        中心为巴菲特本人，向外依次是思想主题、关键人物、投资概念、关联公司与生平事件。
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const GRAPH = /*__GRAPH_DATA__*/;
+const REPO_URL = 'https://github.com/' + GRAPH.meta.repo + '/blob/main/';
+const TYPE = {
+  core:   {label:'核心人物', color:'#ffd166'},
+  theme:  {label:'思想主题', color:'#a78bfa'},
+  concept:{label:'投资概念', color:'#34d399'},
+  company:{label:'关联公司', color:'#60a5fa'},
+  person: {label:'关键人物', color:'#f472b6'},
+  event:  {label:'生平事件', color:'#fb923c'},
+  archive:{label:'资料板块', color:'#94a3b8'},
+  classic:{label:'经典文献', color:'#facc15'}
+};
+const KINDS = {
+  'core-concept':'#ffd166','person':'#f472b6','person-concept':'#f472b6',
+  'theme-concept':'#7c6bd8','concept-concept':'#34d399',
+  'industry':'#60a5fa','company-concept':'#4ea3dd','company-company':'#60a5fa',
+  'ownership':'#60a5fa','event':'#fb923c','timeline':'#a1623c',
+  'archive':'#94a3b8','core':'#ffd166'
+};
+const nodes = GRAPH.nodes, links = GRAPH.links;
+const drawOrder = [...nodes].sort((a,b)=>(a.id==='core'?1:0)-(b.id==='core'?1:0));
+const byId = new Map(nodes.map(n=>[n.id,n]));
+const hiddenTypes = new Set();
+let selected = null, matches = new Set(), hover = null, alpha = 1;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const stage = document.getElementById('stage'), tip = document.getElementById('tooltip');
+let W=0,H=0,dpr=1, tx=0,ty=0,k=.62;
+let dragNode=null, panning=false, lastX=0,lastY=0, downX=0,downY=0, moved=0;
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 初始环形布局
+const ring = {core:0,theme:155,person:260,concept:370,company:495,event:620,archive:445,classic:325};
+const buckets = {};
+nodes.forEach(n=>{(buckets[n.type] ||= []).push(n)});
+Object.entries(buckets).forEach(([type,arr])=>{
+  arr.forEach((n,i)=>{
+    const r=ring[type] || 300;
+    const a=(i/arr.length)*Math.PI*2 + (type==='core'?0:.35);
+    n.x = n.id==='core' ? 0 : Math.cos(a)*r + (Math.random()-.5)*28;
+    n.y = n.id==='core' ? 0 : Math.sin(a)*r + (Math.random()-.5)*28;
+    n.vx=0; n.vy=0; n.r=n.value;
+    n._initX=n.x; n._initY=n.y;
+  });
+});
+links.forEach(l=>{l.s=byId.get(l.source); l.t=byId.get(l.target)});
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio||1,2);
+  const r=stage.getBoundingClientRect(); W=r.width; H=r.height;
+  cv.width=W*dpr; cv.height=H*dpr;
+}
+window.addEventListener('resize',resize); resize();
+
+function visible(n){return n && !hiddenTypes.has(n.type)}
+function simulate(){
+  if(alpha<0.004) return;
+  const act = nodes.filter(visible);
+  for(let i=0;i<act.length;i++){
+    const a=act[i];
+    if(a.id==='core'||a===dragNode) continue;
+    for(let j=i+1;j<act.length;j++){
+      const b=act[j]; if(b===dragNode) continue;
+      let dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy;
+      if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}
+      const d=Math.sqrt(d2);
+      const rep = 9000/(d2) * (a.type==='core'||b.type==='core'?1.8:1);
+      const fx=dx/d*rep, fy=dy/d*rep;
+      if(a!==dragNode){a.vx-=fx;a.vy-=fy}
+      if(b!==dragNode){b.vx+=fx;b.vy+=fy}
+    }
+  }
+  const LEN={'core':190,'core-concept':195,'person':190,'person-concept':150,
+    'theme-concept':100,'concept-concept':135,'industry':145,'company-concept':145,
+    'company-company':115,'ownership':125,'event':140,'timeline':80,'archive':200};
+  for(const l of links){
+    if(!visible(l.s)||!visible(l.t)) continue;
+    const a=l.s,b=l.t; let dx=b.x-a.x,dy=b.y-a.y;
+    const d=Math.max(1,Math.hypot(dx,dy));
+    const target=LEN[l.kind]||120;
+    const f=(d-target)*0.012*alpha;
+    const fx=dx/d*f, fy=dy/d*f;
+    if(a.id!=='core'&&a!==dragNode){a.vx+=fx;a.vy+=fy}
+    if(b.id!=='core'&&b!==dragNode){b.vx-=fx;b.vy-=fy}
+  }
+  for(const n of act){
+    if(n.id==='core'||n===dragNode) continue;
+    n.vx -= n.x*0.0025; n.vy -= n.y*0.0025;
+    n.vx*=0.84; n.vy*=0.84;
+    n.x+=n.vx*alpha; n.y+=n.vy*alpha;
+    const dist=Math.hypot(n.x,n.y);
+    if(dist>720){n.x*=720/dist;n.y*=720/dist;n.vx*=.5;n.vy*=.5}
+  }
+  alpha*=0.994;
+}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  // 背景光晕
+  const g=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*.62);
+  g.addColorStop(0,'rgba(30,55,105,.28)'); g.addColorStop(1,'rgba(8,14,28,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.save(); ctx.translate(W/2+tx,H/2+ty); ctx.scale(k,k);
+  const active = selected || (matches.size? 'search':null);
+  const near = new Set();
+  if(selected){
+    near.add(selected.id);
+    links.forEach(l=>{if(l.source===selected.id)near.add(l.target);if(l.target===selected.id)near.add(l.source)});
+  }
+  // 边
+  for(const l of links){
+    if(!visible(l.s)||!visible(l.t)) continue;
+    const on = selected ? (near.has(l.source)&&near.has(l.target)) : true;
+    ctx.strokeStyle = KINDS[l.kind]||'#5a6f99';
+    ctx.globalAlpha = on ? (selected ? .30 : .17) : .035;
+    ctx.lineWidth = on&&selected ? 1.6/k*0.8 : 1/k;
+    ctx.beginPath(); ctx.moveTo(l.s.x,l.s.y); ctx.lineTo(l.t.x,l.t.y); ctx.stroke();
+  }
+  // 节点（中心节点最后绘制，保证不被遮挡）
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const n of drawOrder){
+    if(!visible(n)) continue;
+    const col=TYPE[n.type].color;
+    const isNear = !selected || near.has(n.id);
+    const isMatch = matches.has(n.id);
+    ctx.globalAlpha = isNear?1:.16;
+    // 光晕
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r*1.65,0,Math.PI*2);
+    ctx.fillStyle=col; ctx.globalAlpha=isNear ? (n.id==='core' ? .13 : .07) : .02; ctx.fill();
+    ctx.globalAlpha=isNear?1:.16;
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle=col; ctx.fill();
+    ctx.lineWidth=1.4/k; ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.stroke();
+    if(n.id==='core'){
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r+7,0,Math.PI*2);
+      ctx.strokeStyle='rgba(255,209,102,.45)';ctx.lineWidth=1.5/k;ctx.stroke();
+    }
+    if(isMatch||selected===n){
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r+6,0,Math.PI*2);
+      ctx.strokeStyle=isMatch?'#fff':'#ffd166';ctx.lineWidth=2.2/k;ctx.stroke();
+    }
+    if(k>.38 || n.r>11 || isMatch || selected===n || n.id==='core'){
+      const fs=n.id==='core'?17:clamp(n.r*.92,10,13.5);
+      const ly=n.y+n.r+fs*.72;
+      ctx.font=`${fs}px "PingFang SC","Microsoft YaHei",sans-serif`;
+      ctx.lineWidth=3/k; ctx.strokeStyle='rgba(8,14,28,.92)';
+      ctx.strokeText(n.name,n.x,ly);
+      ctx.fillStyle = n.id==='core'?'#1a1204':'#f2f6ff';
+      ctx.fillText(n.name,n.x,ly);
+    }
+  }
+  ctx.restore(); ctx.globalAlpha=1;
+}
+
+let fitted=false, finalFit=false;
+function loop(){
+  simulate();draw();
+  if(!fitted&&alpha<.2){fit();fitted=true}
+  if(fitted&&!finalFit&&alpha<.012){fit();finalFit=true}
+  requestAnimationFrame(loop);
+}
+loop();
+
+function toWorld(e){
+  const r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left-W/2-tx)/k, y:(e.clientY-r.top-H/2-ty)/k};
+}
+function hit(p){
+  let best=null,bd=Infinity;
+  for(const n of nodes){
+    if(!visible(n))continue;
+    const d=Math.hypot(n.x-p.x,n.y-p.y);
+    if(d<n.r+6/k && d<bd){best=n;bd=d}
+  }
+  return best;
+}
+cv.addEventListener('mousedown',e=>{
+  const p=toWorld(e), n=hit(p);
+  downX=e.clientX;downY=e.clientY;moved=0;
+  if(n){dragNode=n;n.fx=n.x;n.fy=n.y;cv.classList.add('dragging')}
+  else {panning=true;lastX=e.clientX;lastY=e.clientY;cv.classList.add('dragging')}
+});
+window.addEventListener('mousemove',e=>{
+  moved=Math.max(moved,Math.hypot(e.clientX-downX,e.clientY-downY));
+  if(dragNode){const p=toWorld(e);dragNode.x=p.x;dragNode.y=p.y;dragNode.vx=0;dragNode.vy=0;alpha=Math.max(alpha,.25);return}
+  if(panning){tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;return}
+  const r=cv.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
+    const n=hit(toWorld(e)); hover=n;
+    if(n){tip.style.display='block';tip.style.left=(e.clientX-r.left+14)+'px';tip.style.top=(e.clientY-r.top+12)+'px';
+      tip.textContent=n.name+' · '+TYPE[n.type].label+(n.freq?' · '+n.freq+' 篇信件':'');}
+    else tip.style.display='none';
+  }else tip.style.display='none';
+});
+window.addEventListener('mouseup',e=>{
+  if(dragNode){
+    if(moved<5) select(dragNode);
+    dragNode=null;cv.classList.remove('dragging');
+  }
+  if(panning){if(moved<5)select(null);panning=false;cv.classList.remove('dragging')}
+});
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  const wx=(mx-W/2-tx)/k, wy=(my-H/2-ty)/k;
+  k=clamp(k*(e.deltaY<0?1.12:1/1.12),.18,3);
+  tx=mx-W/2-wx*k; ty=my-H/2-wy*k;
+},{passive:false});
+
+function select(n){
+  selected=n; renderDetail();
+}
+function renderDetail(){
+  const el=document.getElementById('detailBody');
+  if(!selected){
+    el.className='empty';
+    if(matches.size){
+      el.innerHTML='<div class="reltitle">搜索结果（'+matches.size+'）</div>'+
+        [...matches].slice(0,30).map(id=>{const n=byId.get(id);
+          return `<div class="match" data-id="${esc(id)}"><span style="color:${TYPE[n.type].color}">●</span> ${esc(n.name)} <span style="color:#6f83a8;font-size:10px">${TYPE[n.type].label}</span></div>`}).join('');
+      el.querySelectorAll('.match').forEach(x=>x.onclick=()=>{const n=byId.get(x.dataset.id);
+        matches.clear();focusNode(n);select(n)});
+    }else{
+      el.innerHTML='点击任意节点查看说明、关联关系与仓库原始文件。<br><br>中心为巴菲特本人，向外依次是思想主题、关键人物、投资概念、关联公司与生平事件。';
+    }
+    return;
+  }
+  const n=selected, col=TYPE[n.type].color;
+  const rels=links.filter(l=>l.source===n.id||l.target===n.id)
+    .map(l=>({n:byId.get(l.source===n.id?l.target:l.source),lab:l.label,kind:l.kind}))
+    .sort((a,b)=>b.n.value-a.n.value);
+  const url=REPO_URL+(n.path.endsWith('/')?n.path.replace('blob/','tree/'):n.path);
+  el.className='';
+  el.innerHTML=`<span class="chip" style="background:${col}">${TYPE[n.type].label}</span>
+    <div class="dtitle">${esc(n.name)}</div>
+    <div class="dmeta">${esc(n.group)}</div>
+    <div class="ddesc">${esc(n.desc||'暂无说明')}</div>
+    ${n.freq?`<div class="dfreq">在 ${n.freq} 篇股东信中被提及</div>`:''}
+    <div class="reltitle">关联节点（${rels.length}）</div>
+    ${rels.slice(0,28).map(r=>`<div class="rel" data-id="${esc(r.n.id)}">
+      <span class="ddot" style="background:${TYPE[r.n.type].color}"></span>
+      <span>${esc(r.n.name)}</span><span class="lab">${esc(r.lab)}</span></div>`).join('')}
+    ${n.path?`<a class="source" href="${esc(url)}" target="_blank" rel="noopener">查看仓库原始文件 ↗</a>`:''}`;
+  el.querySelectorAll('.rel').forEach(x=>x.onclick=()=>{const t=byId.get(x.dataset.id);focusNode(t);select(t)});
+}
+function focusNode(n){
+  tx=-n.x*k; ty=-n.y*k;
+}
+
+// 筛选
+const counts={}; nodes.forEach(n=>counts[n.type]=(counts[n.type]||0)+1);
+document.getElementById('filters').innerHTML=Object.entries(TYPE)
+  .filter(([t])=>counts[t])
+  .map(([t,m])=>`<label class="fitem"><input type="checkbox" checked data-type="${t}">
+    <span class="dot" style="background:${m.color};color:${m.color}"></span>${m.label}
+    <span class="cnt">${counts[t]}</span></label>`).join('');
+document.querySelectorAll('#filters input').forEach(cb=>{
+  cb.onchange=()=>{
+    cb.checked?hiddenTypes.delete(cb.dataset.type):hiddenTypes.add(cb.dataset.type);
+    if(selected&&!visible(selected))select(null);
+    alpha=Math.max(alpha,.4);updateStats();
+  };
+});
+function updateStats(){
+  document.getElementById('sNodes').textContent=nodes.length;
+  document.getElementById('sLinks').textContent=links.length;
+  document.getElementById('sShow').textContent=nodes.filter(visible).length;
+}
+updateStats();
+
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  matches=new Set();
+  if(q){nodes.forEach(n=>{if((n.name+' '+(n.group||'')+' '+(n.desc||'')).toLowerCase().includes(q))matches.add(n.id)})}
+  select(null);
+});
+document.getElementById('resetBtn').onclick=()=>{
+  nodes.forEach(n=>{n.x=n._initX;n.y=n._initY;n.vx=0;n.vy=0});
+  tx=0;ty=0;k=.62;alpha=1;fitted=false;finalFit=false;
+};
+document.getElementById('fitBtn').onclick=fit;
+function fit(){
+  const act=nodes.filter(visible); if(!act.length)return;
+  const maxX=Math.max(...act.map(n=>Math.abs(n.x))),maxY=Math.max(...act.map(n=>Math.abs(n.y)));
+  k=clamp(Math.min((W-120)/(maxX*2+140),(H-120)/(maxY*2+140)),.18,1.6);
+  tx=0;ty=0;
+}
+document.getElementById('pngBtn').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='buffett-knowledge-graph.png'; a.href=cv.toDataURL('image/png'); a.click();
+};
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){matches.clear();document.getElementById('search').value='';select(null)}
+  if(e.key.toLowerCase()==='f')fit();
+});
+fit();
+</script>
+</body>
+</html>

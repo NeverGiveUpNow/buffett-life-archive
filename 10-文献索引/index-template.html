@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴菲特生平全档案 · 可筛选文献索引</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --line:#e1e6ed; --text:#1d2632; --muted:#6b7686;
+  --accent:#0f6f62; --accent-soft:#e5f3f0; --chip:#eef2f6; --hover:#f7fafc;
+  --shadow:0 1px 3px rgba(20,35,55,.06); --link:#125ea8;
+}
+html[data-theme="dark"]{
+  --bg:#0e141b; --card:#161e28; --line:#27313e; --text:#e5edf5; --muted:#98a6b6;
+  --accent:#4ec9b0; --accent-soft:#17332e; --chip:#1d2834; --hover:#1b2531;
+  --shadow:0 1px 3px rgba(0,0,0,.25); --link:#79b8ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:22px 20px 48px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:.3px}
+h1 .badge{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:20px;padding:3px 10px;vertical-align:middle;margin-left:8px}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn.ghost{background:transparent}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.searchrow{display:flex;gap:10px;margin-bottom:12px}
+#q{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:10px 12px;font-size:14px;outline:none}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.chip:hover{color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.grid label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);min-width:0}
+.grid select,.grid input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:7px;padding:7px 8px;font-size:13px;outline:none;min-width:0}
+.grid select:focus,.grid input:focus{border-color:var(--accent)}
+.summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.stat{font-size:14px;font-weight:600;white-space:nowrap}
+.stat b{color:var(--accent);font-size:18px}
+.dist{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.dist-item{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer}
+.dist-item:hover{border-color:var(--accent);color:var(--accent)}
+.dist-item b{color:var(--text);margin-left:5px}
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:auto;max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{position:sticky;top:0;z-index:2;background:var(--card);color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--line)}
+tbody tr:last-child{border-bottom:0}
+tbody tr:hover{background:var(--hover)}
+td{padding:9px 12px;vertical-align:top}
+td.yr{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;width:52px}
+td.sz{color:var(--muted);white-space:nowrap;text-align:right;width:74px}
+td.links{white-space:nowrap;width:118px}
+td.links a{margin-right:9px;font-size:12.5px}
+.title{font-weight:600;word-break:break-word}
+.path{color:var(--muted);font-size:11px;margin-top:2px;word-break:break-all;max-width:520px}
+.tag{border:0;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:2px 7px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.tag:hover{outline:1px solid var(--accent)}
+.tag.ghost{background:var(--chip);color:var(--muted)}
+.ext{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+.ext.pdf{color:#b04a3a;border-color:#e8c4bd}
+.ext.txt{color:#7a6a2f;border-color:#e3dab4}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pager button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:6px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pager button:disabled{opacity:.45;cursor:default}
+.pager .info{color:var(--muted);font-size:12.5px;margin:0 8px}
+footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--text)}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-direction:column}.path{max-width:240px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>巴菲特生平全档案 · 文献索引 <span class="badge" id="totalBadge"></span></h1>
+      <p class="sub" id="metaLine"></p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="../08-知识图谱/buffett-knowledge-graph.html">打开知识图谱</a>
+      <button class="btn" id="themeBtn">切换深浅色</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="搜索文件名、路径、分类、来源（空格分词 = 同时包含）；按 / 聚焦" autocomplete="off">
+      <button class="btn ghost" id="clearBtn">清空筛选</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid">
+      <label>板块<select id="board"></select></label>
+      <label>分类<select id="cat"></select></label>
+      <label>文件类型<select id="type"></select></label>
+      <label>语言<select id="lang"></select></label>
+      <label>起始年<input id="yf" type="number" min="1900" max="2100" placeholder="不限"></label>
+      <label>结束年<input id="yt" type="number" min="1900" max="2100" placeholder="不限"></label>
+      <label>排序<select id="sort">
+        <option value="year-desc">年份 ↓（无年份置后）</option>
+        <option value="year-asc">年份 ↑（无年份置后）</option>
+        <option value="name">文件名 A→Z</option>
+        <option value="path">路径 A→Z</option>
+        <option value="board">板块 → 文件名</option>
+      </select></label>
+      <label>每页<select id="per">
+        <option value="25">25 条</option>
+        <option value="50">50 条</option>
+        <option value="100">100 条</option>
+        <option value="0">全部</option>
+      </select></label>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="stat" id="countTxt"></div>
+    <div class="dist" id="dist"></div>
+    <button class="btn ghost" id="csvBtn">导出当前结果 CSV</button>
+  </section>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>年</th><th>文献</th><th>分类</th><th>板块</th><th>类型</th><th>语言</th><th>大小</th><th>打开</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="pager" id="pager"></div>
+
+  <footer>
+    <div><b>口径说明</b>：本页列出仓库内全部受版本控制的文件（排除本目录自身），一文件一条，不是去重后的独立文献数；同一封信常同时有中文、英文、PDF 三个版本。</div>
+    <div><b>自动推断字段</b>：分类、语言、年份按目录与文件名推断，未逐文件核对正文；「语言 = 未标注」表示无法可靠判断。来源层级只是按目录粗分，不是准确性或版权评级。</div>
+    <div><b>链接</b>：「本地」用相对路径打开仓库内文件（克隆到本地后可用）；「GitHub」打开线上仓库对应文件。<b>注意</b>：部分文件是阿贝尔年度信、非巴菲特文档或第三方译本，清单只反映归档事实，不代表作者归属。</div>
+    <div><b>版权</b>：仅用于个人学习与研究；股东信与官方公告版权归伯克希尔及原作者，股东大会逐字稿版权归 CNBC 及伯克希尔。详见根目录 README。</div>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/[];
+const META = /*__META__*/{};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const DEFAULTS = {q:'', preset:'all', board:'', cat:'', type:'', lang:'', yf:'', yt:'', sort:'year-desc', per:50, page:1};
+let state = Object.assign({}, DEFAULTS);
+
+const PRESETS = [
+  {id:'all', label:'全部', test:() => true},
+  {id:'letters', label:'股东信 / 合伙人信', test:d => /股东信|合伙人信|英文信件全文/.test(d.c)},
+  {id:'official', label:'官网原件与公告', test:d => d.b === '05-官方原文'},
+  {id:'meeting', label:'股东大会 / 逐字稿', test:d => /股东大会|逐字稿/.test(d.c)},
+  {id:'en', label:'英文文献', test:d => d.l === '英文'},
+  {id:'thought', label:'思想体系', test:d => d.b === '04-思想体系'},
+  {id:'life', label:'生平与年表', test:d => d.b === '01-生平总览'},
+  {id:'classic', label:'经典署名文字', test:d => d.c === '经典署名文字'}
+];
+
+function uniq(a){ return Array.from(new Set(a)); }
+function fill(sel, values, allLabel){
+  sel.innerHTML = '<option value="">' + allLabel + '</option>' +
+    values.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+}
+function initSelects(){
+  fill($('board'), uniq(DATA.map(d => d.b)).sort((a,b) => a.localeCompare(b,'zh')), '全部板块');
+  fill($('type'), uniq(DATA.map(d => d.t)).sort(), '全部类型');
+  fill($('lang'), uniq(DATA.map(d => d.l)).sort((a,b) => a.localeCompare(b,'zh')), '全部语言');
+  $('chips').innerHTML = PRESETS.map(p => '<button class="chip" data-preset="' + p.id + '">' + esc(p.label) + '</button>').join('');
+}
+function syncCats(){
+  const pool = state.board ? DATA.filter(d => d.b === state.board) : DATA;
+  const cats = uniq(pool.map(d => d.c)).sort((a,b) => a.localeCompare(b,'zh'));
+  const sel = $('cat');
+  fill(sel, cats, '全部分类');
+  if(state.cat && cats.indexOf(state.cat) < 0) state.cat = '';
+  sel.value = state.cat;
+}
+function syncControls(){
+  ['q','board','type','lang','yf','yt','sort','per'].forEach(k => { $(k).value = state[k]; });
+  syncCats();
+  Array.prototype.forEach.call($('chips').children, b => b.classList.toggle('on', b.dataset.preset === state.preset));
+}
+function presetTest(){
+  const p = PRESETS.find(x => x.id === state.preset);
+  return p ? p.test : () => true;
+}
+function filtered(){
+  const terms = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const test = presetTest();
+  const yf = state.yf === '' ? null : Number(state.yf);
+  const yt = state.yt === '' ? null : Number(state.yt);
+  const rows = DATA.filter(d => {
+    if(state.board && d.b !== state.board) return false;
+    if(state.cat && d.c !== state.cat) return false;
+    if(state.type && d.t !== state.type) return false;
+    if(state.lang && d.l !== state.lang) return false;
+    if(yf !== null || yt !== null){
+      if(d.y == null) return false;
+      if(yf !== null && d.y < yf) return false;
+      if(yt !== null && d.y > yt) return false;
+    }
+    if(!test(d)) return false;
+    if(terms.length){
+      const hay = (d.n + ' ' + d.p + ' ' + d.c + ' ' + d.b + ' ' + d.s).toLowerCase();
+      if(!terms.every(t => hay.indexOf(t) >= 0)) return false;
+    }
+    return true;
+  });
+  const y = d => d.y == null ? -1 : d.y;
+  const cmps = {
+    'year-desc': (a,b) => (y(b) - y(a)) || a.n.localeCompare(b.n,'zh'),
+    'year-asc':  (a,b) => ((y(a) < 0 ? 9999 : y(a)) - (y(b) < 0 ? 9999 : y(b))) || a.n.localeCompare(b.n,'zh'),
+    'name':      (a,b) => a.n.localeCompare(b.n,'zh'),
+    'path':      (a,b) => a.p.localeCompare(b.p,'zh'),
+    'board':     (a,b) => a.b.localeCompare(b.b,'zh') || a.n.localeCompare(b.n,'zh')
+  };
+  return rows.sort(cmps[state.sort] || cmps['year-desc']);
+}
+function renderDist(rows){
+  const m = new Map();
+  rows.forEach(d => m.set(d.b, (m.get(d.b) || 0) + 1));
+  const top = Array.from(m.entries()).sort((a,b) => b[1] - a[1]).slice(0, 7);
+  $('dist').innerHTML = top.map(([b,n]) => '<button class="dist-item" data-board="' + esc(b) + '">' + esc(b) + '<b>' + n + '</b></button>').join('');
+}
+function renderRows(rows){
+  const per = state.per ? Number(state.per) : (rows.length || 1);
+  const pages = Math.max(1, Math.ceil(rows.length / per));
+  if(state.page > pages) state.page = pages;
+  if(state.page < 1) state.page = 1;
+  const slice = rows.slice((state.page - 1) * per, state.page * per);
+  $('rows').innerHTML = slice.length ? slice.map(d =>
+    '<tr>' +
+      '<td class="yr">' + (d.y == null ? '—' : d.y) + '</td>' +
+      '<td><a class="title" href="' + esc(d.u) + '" target="_blank" rel="noopener">' + esc(d.n) + '</a>' +
+        '<div class="path">' + esc(d.p) + ' · ' + esc(d.s) + '</div></td>' +
+      '<td><button class="tag" data-cat="' + esc(d.c) + '">' + esc(d.c) + '</button></td>' +
+      '<td><button class="tag ghost" data-board="' + esc(d.b) + '">' + esc(d.b) + '</button></td>' +
+      '<td><span class="ext ' + esc(d.t.toLowerCase()) + '">' + esc(d.t) + '</span></td>' +
+      '<td>' + esc(d.l) + '</td>' +
+      '<td class="sz">' + d.sz + ' KB</td>' +
+      '<td class="links"><a href="' + esc(d.u) + '" target="_blank" rel="noopener">本地</a>' +
+        '<a href="' + esc(d.g) + '" target="_blank" rel="noopener">GitHub</a></td>' +
+    '</tr>').join('') : '<tr><td class="empty" colspan="8">没有匹配的文献。清空筛选或换个关键词试试。</td></tr>';
+  renderPager(rows.length, pages);
+}
+function pageBtn(label, page, disabled, on){
+  return '<button data-page="' + page + '"' + (disabled ? ' disabled' : '') + (on ? ' class="on"' : '') + '>' + label + '</button>';
+}
+function renderPager(total, pages){
+  const per = state.per ? Number(state.per) : (total || 1);
+  const from = total ? (state.page - 1) * per + 1 : 0;
+  const to = Math.min(total, state.page * per);
+  let h = pageBtn('首页', 1, state.page === 1) + pageBtn('上一页', state.page - 1, state.page === 1);
+  let start = Math.max(1, state.page - 3), end = Math.min(pages, start + 6);
+  start = Math.max(1, end - 6);
+  for(let i = start; i <= end; i++) h += pageBtn(String(i), i, false, i === state.page);
+  h += pageBtn('下一页', state.page + 1, state.page >= pages) + pageBtn('末页', pages, state.page >= pages);
+  h += '<span class="info">第 ' + from + '–' + to + ' 条 / 共 ' + total + ' 条 · ' + pages + ' 页</span>';
+  $('pager').innerHTML = h;
+}
+function writeHash(){
+  try{
+    const p = new URLSearchParams();
+    ['q','preset','board','cat','type','lang','yf','yt','sort','per','page'].forEach(k => {
+      const v = state[k];
+      if(v !== '' && v != null && !(k === 'preset' && v === 'all') && !(k === 'page' && v === 1)) p.set(k, v);
+    });
+    history.replaceState(null, '', '#' + p.toString());
+  }catch(e){}
+}
+function readHash(){
+  try{
+    const p = new URLSearchParams(location.hash.slice(1));
+    ['q','preset','board','cat','type','lang','yf','yt','sort','per','page'].forEach(k => {
+      if(!p.has(k)) return;
+      const v = p.get(k);
+      const n = Number(v);
+      state[k] = (k === 'per' || k === 'page') ? (Number.isFinite(n) ? n : (k === 'per' ? 50 : 1)) : v;
+    });
+  }catch(e){}
+}
+function render(){
+  const rows = filtered();
+  $('countTxt').innerHTML = '当前 <b>' + rows.length + '</b> 条 / 共 ' + META.total + ' 条';
+  renderDist(rows);
+  renderRows(rows);
+  writeHash();
+}
+function reset(patch){
+  state = Object.assign({}, DEFAULTS, patch || {});
+  syncControls();
+  render();
+}
+function csvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+function exportCsv(){
+  const rows = filtered();
+  const head = ['年份','名称','分类','板块','类型','语言','来源层级','大小KB','仓库路径','GitHub链接'];
+  const lines = [head.map(csvCell).join(',')].concat(rows.map(d =>
+    [d.y, d.n, d.c, d.b, d.t, d.l, d.s, d.sz, d.p, d.g].map(csvCell).join(',')));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'buffett-index-' + META.generated + '.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('buffett-index-theme', t); }catch(e){}
+}
+function bind(){
+  $('q').addEventListener('input', e => { state.q = e.target.value; state.page = 1; render(); });
+  ['board','cat','type','lang','yf','yt','sort','per'].forEach(k => {
+    $(k).addEventListener('change', e => {
+      state[k] = e.target.value;
+      state.page = 1;
+      if(k === 'board') syncCats();
+      render();
+    });
+  });
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]'); if(!b) return;
+    state.preset = b.dataset.preset; state.page = 1; syncControls(); render();
+  });
+  $('dist').addEventListener('click', e => {
+    const b = e.target.closest('[data-board]'); if(!b) return;
+    state.board = state.board === b.dataset.board ? '' : b.dataset.board;
+    state.page = 1; syncCats(); syncControls(); render();
+  });
+  $('rows').addEventListener('click', e => {
+    const c = e.target.closest('[data-cat]');
+    const b = e.target.closest('[data-board]');
+    if(c){ state.cat = state.cat === c.dataset.cat ? '' : c.dataset.cat; state.page = 1; syncControls(); render(); }
+    else if(b){ state.board = b.dataset.board; state.page = 1; syncCats(); syncControls(); render(); }
+  });
+  $('pager').addEventListener('click', e => {
+    const b = e.target.closest('[data-page]'); if(!b || b.disabled) return;
+    state.page = Number(b.dataset.page); render();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  $('clearBtn').addEventListener('click', () => { $('q').value = ''; reset(); });
+  $('csvBtn').addEventListener('click', exportCsv);
+  $('themeBtn').addEventListener('click', () => setTheme(
+    document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  document.addEventListener('keydown', e => {
+    if(e.key === '/' && document.activeElement !== $('q')){ e.preventDefault(); $('q').focus(); }
+    if(e.key === 'Escape'){ $('q').value = ''; reset(); $('q').blur(); }
+  });
+  window.addEventListener('hashchange', () => { state = Object.assign({}, DEFAULTS); readHash(); syncControls(); render(); });
+}
+(function init(){
+  let t = 'light';
+  try{ t = localStorage.getItem('buffett-index-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }catch(e){}
+  setTheme(t);
+  $('totalBadge').textContent = META.total + ' 份文件';
+  $('metaLine').textContent = '按板块 / 分类 / 类型 / 语言 / 年份筛选，支持全文搜索、排序、分页与 CSV 导出 · 生成于 ' +
+    META.generated + (META.commit ? ' · 提交 ' + META.commit : '') + ' · 单文件离线可用';
+  initSelects();
+  readHash();
+  bind();
+  syncControls();
+  render();
+})();
+</script>
+</body>
+</html>
